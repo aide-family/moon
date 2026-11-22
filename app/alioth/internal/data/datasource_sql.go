@@ -42,13 +42,13 @@ var sqlNamePattern = regexp.MustCompile(`^[A-Za-z_][A-Za-z0-9_]{0,62}$`)
 
 // sqlReadOnlyKeywords 是只读查询允许的首个关键字。
 var sqlReadOnlyKeywords = map[string]struct{}{
-	"SELECT":  {},
-	"WITH":    {},
-	"SHOW":    {},
-	"EXPLAIN": {},
-	"VALUES":  {},
-	"TABLE":   {},
-	"DESC":    {},
+	"SELECT":   {},
+	"WITH":     {},
+	"SHOW":     {},
+	"EXPLAIN":  {},
+	"VALUES":   {},
+	"TABLE":    {},
+	"DESC":     {},
 	"DESCRIBE": {},
 }
 
