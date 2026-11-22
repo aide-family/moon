@@ -137,6 +137,13 @@ service AlertRuleService {
       body: "*"
     };
   }
+  // 把规则移动到其他规则组。只改归属，不改规则内容和评测语义。
+  rpc MoveAlertRule(MoveAlertRuleRequest) returns (MoveAlertRuleResponse) {
+    option (google.api.http) = {
+      put: "/v1/alert-rule/{uid}/group"
+      body: "*"
+    };
+  }
   // 启用或停用规则。停用后不再进入到期候选。
   rpc UpdateAlertRuleStatus(UpdateAlertRuleStatusRequest) returns (UpdateAlertRuleStatusResponse) {
     option (google.api.http) = {
@@ -822,6 +829,20 @@ message UpdateAlertRuleRequest {
 // 更新规则的结果。
 message UpdateAlertRuleResponse {
   // 规则。
+  AlertRuleItem rule = 1;
+}
+
+// 移动规则到其他规则组。
+message MoveAlertRuleRequest {
+  // 规则标识。
+  string uid = 1 [(buf.validate.field).string.min_len = 1];
+  // 目标规则组标识。
+  string group_uid = 2 [json_name = "groupUid", (buf.validate.field).string.min_len = 1];
+}
+
+// 移动规则的结果。
+message MoveAlertRuleResponse {
+  // 移动后的规则。
   AlertRuleItem rule = 1;
 }
 

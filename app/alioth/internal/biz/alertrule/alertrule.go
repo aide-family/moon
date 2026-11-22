@@ -278,6 +278,37 @@ func (rulebook *Rulebook) UpdateRule(ctx context.Context, in bo.AlertRule) (*bo.
 	return item, nil
 }
 
+// MoveRule 把规则移动到当前租户下的其他规则组。移动只改归属关系，表达式、
+// 级别条件和调度时间都不变，因此不恢复已产生的事件；目标组停用时规则按既有
+// 调度语义停止被领取，改回启用组后恢复。
+func (rulebook *Rulebook) MoveRule(ctx context.Context, uid, groupUID string) (*bo.AlertRule, error) {
+	ns, err := rulebook.access.Allow(ctx, perm.AlertRuleWrite)
+	if err != nil {
+		return nil, err
+	}
+	groupUID = strings.TrimSpace(groupUID)
+	if groupUID == "" {
+		return nil, merr.Invalid("invalid request")
+	}
+	current, err := rulebook.rules.GetAlertRule(ctx, ns, uid)
+	if err != nil {
+		return nil, rulebook.access.Wrap(err)
+	}
+	// 与编辑、删除一致：未开通该驱动能力时，不能通过已知 UID 移动规则。
+	if err := rulebook.requireDriverCapability(ctx, current.Driver); err != nil {
+		return nil, err
+	}
+	if _, err := rulebook.rules.GetAlertRuleGroup(ctx, ns, groupUID); err != nil {
+		return nil, rulebook.access.Wrap(err)
+	}
+	// 同组移动是幂等操作，直接返回当前规则，避免无意义写入。
+	if current.GroupUID == groupUID {
+		return current, nil
+	}
+	item, err := rulebook.rules.MoveAlertRule(ctx, ns, uid, groupUID)
+	return item, rulebook.access.Wrap(err)
+}
+
 // UpdateRuleStatus 只切换启用状态，不改下一次评测时间。停用后候选查询看不到它，重新启用后才会出现。
 func (rulebook *Rulebook) UpdateRuleStatus(ctx context.Context, uid, status string) (*bo.AlertRule, error) {
 	ns, err := rulebook.access.Allow(ctx, perm.AlertRuleWrite)

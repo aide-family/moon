@@ -687,6 +687,7 @@ const OperationAlertRuleServiceGetAlertRule = "/alioth.v1.AlertRuleService/GetAl
 const OperationAlertRuleServiceListAlertRuleGroups = "/alioth.v1.AlertRuleService/ListAlertRuleGroups"
 const OperationAlertRuleServiceListAlertRules = "/alioth.v1.AlertRuleService/ListAlertRules"
 const OperationAlertRuleServiceListLabelOptions = "/alioth.v1.AlertRuleService/ListLabelOptions"
+const OperationAlertRuleServiceMoveAlertRule = "/alioth.v1.AlertRuleService/MoveAlertRule"
 const OperationAlertRuleServiceUpdateAlertRule = "/alioth.v1.AlertRuleService/UpdateAlertRule"
 const OperationAlertRuleServiceUpdateAlertRuleGroup = "/alioth.v1.AlertRuleService/UpdateAlertRuleGroup"
 const OperationAlertRuleServiceUpdateAlertRuleGroupStatus = "/alioth.v1.AlertRuleService/UpdateAlertRuleGroupStatus"
@@ -709,6 +710,8 @@ type AlertRuleServiceHTTPServer interface {
 	ListAlertRules(context.Context, *ListAlertRulesRequest) (*ListAlertRulesResponse, error)
 	// ListLabelOptions 获取当前租户出现过的标签键值集合，供规则的数据源/目标组匹配选择。
 	ListLabelOptions(context.Context, *ListLabelOptionsRequest) (*ListLabelOptionsResponse, error)
+	// MoveAlertRule 把规则移动到其他规则组。只改归属，不改规则内容和评测语义。
+	MoveAlertRule(context.Context, *MoveAlertRuleRequest) (*MoveAlertRuleResponse, error)
 	// UpdateAlertRule 更新规则、表达式和级别条件。
 	UpdateAlertRule(context.Context, *UpdateAlertRuleRequest) (*UpdateAlertRuleResponse, error)
 	// UpdateAlertRuleGroup 更新规则组名称。
@@ -728,6 +731,7 @@ func RegisterAlertRuleServiceHTTPServer(s *http.Server, srv AlertRuleServiceHTTP
 	r.Handle("GET", "/v1/alert-rule-groups", _AlertRuleService_ListAlertRuleGroups0_HTTP_Handler(srv))
 	r.Handle("POST", "/v1/alert-rule", _AlertRuleService_CreateAlertRule0_HTTP_Handler(srv))
 	r.Handle("PUT", "/v1/alert-rule/{uid}", _AlertRuleService_UpdateAlertRule0_HTTP_Handler(srv))
+	r.Handle("PUT", "/v1/alert-rule/{uid}/group", _AlertRuleService_MoveAlertRule0_HTTP_Handler(srv))
 	r.Handle("PUT", "/v1/alert-rule/{uid}/status", _AlertRuleService_UpdateAlertRuleStatus0_HTTP_Handler(srv))
 	r.Handle("DELETE", "/v1/alert-rule/{uid}", _AlertRuleService_DeleteAlertRule0_HTTP_Handler(srv))
 	r.Handle("GET", "/v1/alert-rule/{uid}", _AlertRuleService_GetAlertRule0_HTTP_Handler(srv))
@@ -880,6 +884,28 @@ func _AlertRuleService_UpdateAlertRule0_HTTP_Handler(srv AlertRuleServiceHTTPSer
 	}
 }
 
+func _AlertRuleService_MoveAlertRule0_HTTP_Handler(srv AlertRuleServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in MoveAlertRuleRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		if err := ctx.BindVars(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationAlertRuleServiceMoveAlertRule)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.MoveAlertRule(ctx, req.(*MoveAlertRuleRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*MoveAlertRuleResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
 func _AlertRuleService_UpdateAlertRuleStatus0_HTTP_Handler(srv AlertRuleServiceHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in UpdateAlertRuleStatusRequest
@@ -1001,6 +1027,8 @@ type AlertRuleServiceHTTPClient interface {
 	ListAlertRules(ctx context.Context, req *ListAlertRulesRequest, opts ...http.CallOption) (rsp *ListAlertRulesResponse, err error)
 	// ListLabelOptions 获取当前租户出现过的标签键值集合，供规则的数据源/目标组匹配选择。
 	ListLabelOptions(ctx context.Context, req *ListLabelOptionsRequest, opts ...http.CallOption) (rsp *ListLabelOptionsResponse, err error)
+	// MoveAlertRule 把规则移动到其他规则组。只改归属，不改规则内容和评测语义。
+	MoveAlertRule(ctx context.Context, req *MoveAlertRuleRequest, opts ...http.CallOption) (rsp *MoveAlertRuleResponse, err error)
 	// UpdateAlertRule 更新规则、表达式和级别条件。
 	UpdateAlertRule(ctx context.Context, req *UpdateAlertRuleRequest, opts ...http.CallOption) (rsp *UpdateAlertRuleResponse, err error)
 	// UpdateAlertRuleGroup 更新规则组名称。
@@ -1151,6 +1179,24 @@ func (c *AlertRuleServiceHTTPClientImpl) ListLabelOptions(ctx context.Context, i
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// MoveAlertRule 把规则移动到其他规则组。只改归属，不改规则内容和评测语义。
+func (c *AlertRuleServiceHTTPClientImpl) MoveAlertRule(ctx context.Context, in *MoveAlertRuleRequest, opts ...http.CallOption) (*MoveAlertRuleResponse, error) {
+	var out MoveAlertRuleResponse
+	pattern := "/v1/alert-rule/{uid}/group"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationAlertRuleServiceMoveAlertRule),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "PUT", path, in, &out, opts...)
 	if err != nil {
 		return nil, err
 	}

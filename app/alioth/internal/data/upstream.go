@@ -4,6 +4,7 @@ import (
 	"context"
 	"fmt"
 	"io"
+	"net"
 	"net/http"
 	"strings"
 	"time"
@@ -13,7 +14,32 @@ import (
 	"github.com/aide-family/moon/pkg/upstream"
 )
 
-var upstreamClient = &http.Client{Timeout: 10 * time.Second}
+// upstreamClient 是所有数据源上游请求共用的客户端。解析器固定用 Go 自带实现：
+// macOS 的 cgo 解析器在 /etc/hosts 命中时仍可能先等系统 DNS 超时（实测 4s），
+// 线上表现为查询代理偶发超时；纯 Go 解析器先读 hosts 文件，失败才查 DNS。
+// 连接空闲 30s 即回收，避免上游或中间设备已经断开时复用半死连接。
+var upstreamClient = newUpstreamClient()
+
+func newUpstreamClient() *http.Client {
+	dialer := &net.Dialer{
+		Timeout:   5 * time.Second,
+		KeepAlive: 30 * time.Second,
+		Resolver:  &net.Resolver{PreferGo: true},
+	}
+	return &http.Client{
+		Timeout: 10 * time.Second,
+		Transport: &http.Transport{
+			Proxy:                 http.ProxyFromEnvironment,
+			DialContext:           dialer.DialContext,
+			ForceAttemptHTTP2:     true,
+			MaxIdleConns:          64,
+			MaxIdleConnsPerHost:   16,
+			IdleConnTimeout:       30 * time.Second,
+			TLSHandshakeTimeout:   10 * time.Second,
+			ExpectContinueTimeout: time.Second,
+		},
+	}
+}
 
 // maxUpstreamBody 限制一次上游响应的读取量。日志查询可能返回上千行，上限比指标查询宽。
 const maxUpstreamBody = 4 << 20

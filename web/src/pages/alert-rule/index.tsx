@@ -22,6 +22,7 @@ import {
   getAlertRule,
   listAllAlertRuleGroups,
   listAlertRules,
+  moveAlertRule,
   updateAlertRule,
   updateAlertRuleGroup,
   updateAlertRuleGroupStatus,
@@ -343,6 +344,12 @@ export function AlertRulePage() {
   )
   const [ruleOpen, setRuleOpen] = useState(false)
   const [editingRule, setEditingRule] = useState<AlertRuleItem | null>(null)
+  // 移动规则只改 groupUid，单独持有弹窗状态，避免覆盖新建/编辑表单的草稿。
+  const [movingRule, setMovingRule] = useState<AlertRuleItem | null>(null)
+  const [moveGroupUid, setMoveGroupUid] = useState("")
+  const [moveError, setMoveError] = useState("")
+  const [moveFieldErrors, setMoveFieldErrors] = useState<FieldErrors>({})
+  const [movePending, setMovePending] = useState(false)
   const [form, setForm] = useState<RuleDraft>(emptyRule)
   // 规则跟随数据源 / 探测类型：只提供套餐已开通的驱动，未授权类型不出现在规则里。
   // SQL 数据源暂不参与规则评测，即使套餐已开通也不出现在规则驱动里。
@@ -797,6 +804,44 @@ export function AlertRulePage() {
     setRuleOpen(true)
   }
 
+  function openMove(item: AlertRuleItem) {
+    setMovingRule(item)
+    setMoveGroupUid("")
+    setMoveError("")
+    setMoveFieldErrors({})
+    setMovePending(false)
+  }
+
+  async function onMoveRule(event: React.FormEvent) {
+    event.preventDefault()
+    if (!movingRule) {
+      return
+    }
+    if (!moveGroupUid) {
+      setMoveFieldErrors({ groupUid: t("alertRule.moveGroupRequired") })
+      return
+    }
+    if (moveGroupUid === movingRule.groupUid) {
+      setMovingRule(null)
+      return
+    }
+    setMovePending(true)
+    setMoveError("")
+    setMoveFieldErrors({})
+    try {
+      await moveAlertRule(movingRule.uid, moveGroupUid)
+      toast.success(t("alertRule.moveSuccess", { name: movingRule.name }))
+      setMovingRule(null)
+      setAttempt((value) => value + 1)
+    } catch (err) {
+      const failure = readFormError(err, t("state.failed"))
+      setMoveFieldErrors(failure.fields)
+      setMoveError(failure.form)
+    } finally {
+      setMovePending(false)
+    }
+  }
+
   function updateDatasourceLabel(index: number, patch: Partial<LabelPair>) {
     const datasourceLabels = form.datasourceLabels.map((pair, current) =>
       current === index ? { ...pair, ...patch } : pair
@@ -914,7 +959,7 @@ export function AlertRulePage() {
       ]
       // 探测规则没有查询表达式，改为匹配目标组；查询规则仍要求表达式。
       if (!isProbe) {
-        checks.push(["expr", requiredField(form.expr, t("alertRule.expr"))])
+        checks.push(["expr", requiredField(form.expr, t("datasource.expr"))])
       }
       const labelsError = labelsToJSON(form.labels).error
       checks.push([
@@ -1205,6 +1250,11 @@ export function AlertRulePage() {
     }
     return [
       { key: "edit", label: t("action.edit"), onSelect: () => openRule(item) },
+      {
+        key: "move",
+        label: t("action.move"),
+        onSelect: () => openMove(item),
+      },
       item.status === "ACTIVE"
         ? {
             key: "disable",
@@ -2674,6 +2724,81 @@ export function AlertRulePage() {
               </>
             ) : null}
           </StepForm>
+        </DialogContent>
+      </Dialog>
+      <Dialog
+        open={movingRule !== null}
+        onOpenChange={(value) => {
+          if (!value) {
+            setMovingRule(null)
+            setMoveError("")
+            setMoveFieldErrors({})
+          }
+        }}
+      >
+        <DialogContent className="sm:max-w-lg">
+          <DialogHeader>
+            <DialogTitle>{t("alertRule.moveTitle")}</DialogTitle>
+          </DialogHeader>
+          <form
+            className="flex min-h-0 flex-1 flex-col gap-4"
+            onSubmit={onMoveRule}
+          >
+            <DialogBody className="grid gap-4">
+              <FormField
+                label={t("alertRule.moveTargetGroup")}
+                required
+                error={moveFieldErrors.groupUid}
+              >
+                <Select value={moveGroupUid} onValueChange={setMoveGroupUid}>
+                  <SelectTrigger
+                    className="w-full"
+                    aria-label={t("alertRule.moveTargetGroup")}
+                  >
+                    <SelectValue
+                      placeholder={t("alertRule.moveTargetPlaceholder")}
+                    />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {groupFlat.map((node) => (
+                      <SelectItem
+                        key={node.uid}
+                        value={node.uid}
+                        disabled={node.uid === movingRule?.groupUid}
+                      >
+                        {`${"— ".repeat(node.depth - 1)}${node.name}`}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </FormField>
+              <p className="text-xs text-muted-foreground">
+                {t("alertRule.moveHint")}
+              </p>
+            </DialogBody>
+            {moveError ? (
+              <p className="text-sm text-destructive">{moveError}</p>
+            ) : null}
+            <DialogFooter>
+              <Button
+                type="button"
+                variant="outline"
+                onClick={() => setMovingRule(null)}
+              >
+                {t("action.cancel")}
+              </Button>
+              <Button
+                type="submit"
+                disabled={
+                  movePending ||
+                  !moveGroupUid ||
+                  moveGroupUid === movingRule?.groupUid
+                }
+              >
+                {movePending ? t("action.saving") : t("action.move")}
+              </Button>
+            </DialogFooter>
+          </form>
         </DialogContent>
       </Dialog>
       <AlertRuleDetailSheet

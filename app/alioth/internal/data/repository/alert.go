@@ -72,6 +72,8 @@ type AlertRuleRepo interface {
 	LabelOptions(ctx context.Context, namespaceUID string) ([]bo.LabelOption, error)
 	CreateAlertRule(ctx context.Context, in bo.AlertRule) (*bo.AlertRule, error)
 	UpdateAlertRule(ctx context.Context, in bo.AlertRule) (*bo.AlertRule, error)
+	// MoveAlertRule 只修改规则归属的规则组，不改表达式、级别条件或调度时间。
+	MoveAlertRule(ctx context.Context, namespaceUID, uid, groupUID string) (*bo.AlertRule, error)
 	UpdateAlertRuleStatus(ctx context.Context, namespaceUID, uid, status string) (*bo.AlertRule, error)
 	DeleteAlertRule(ctx context.Context, namespaceUID, uid string) error
 	GetAlertRule(ctx context.Context, namespaceUID, uid string) (*bo.AlertRule, error)

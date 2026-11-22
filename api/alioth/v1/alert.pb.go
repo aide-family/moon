@@ -3784,6 +3784,107 @@ func (x *UpdateAlertRuleResponse) GetRule() *AlertRuleItem {
 	return nil
 }
 
+// 移动规则到其他规则组。
+type MoveAlertRuleRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 规则标识。
+	Uid string `protobuf:"bytes,1,opt,name=uid,proto3" json:"uid,omitempty"`
+	// 目标规则组标识。
+	GroupUid      string `protobuf:"bytes,2,opt,name=group_uid,json=groupUid,proto3" json:"group_uid,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *MoveAlertRuleRequest) Reset() {
+	*x = MoveAlertRuleRequest{}
+	mi := &file_alioth_v1_alert_proto_msgTypes[52]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *MoveAlertRuleRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*MoveAlertRuleRequest) ProtoMessage() {}
+
+func (x *MoveAlertRuleRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_alioth_v1_alert_proto_msgTypes[52]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use MoveAlertRuleRequest.ProtoReflect.Descriptor instead.
+func (*MoveAlertRuleRequest) Descriptor() ([]byte, []int) {
+	return file_alioth_v1_alert_proto_rawDescGZIP(), []int{52}
+}
+
+func (x *MoveAlertRuleRequest) GetUid() string {
+	if x != nil {
+		return x.Uid
+	}
+	return ""
+}
+
+func (x *MoveAlertRuleRequest) GetGroupUid() string {
+	if x != nil {
+		return x.GroupUid
+	}
+	return ""
+}
+
+// 移动规则的结果。
+type MoveAlertRuleResponse struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 移动后的规则。
+	Rule          *AlertRuleItem `protobuf:"bytes,1,opt,name=rule,proto3" json:"rule,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *MoveAlertRuleResponse) Reset() {
+	*x = MoveAlertRuleResponse{}
+	mi := &file_alioth_v1_alert_proto_msgTypes[53]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *MoveAlertRuleResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*MoveAlertRuleResponse) ProtoMessage() {}
+
+func (x *MoveAlertRuleResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_alioth_v1_alert_proto_msgTypes[53]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use MoveAlertRuleResponse.ProtoReflect.Descriptor instead.
+func (*MoveAlertRuleResponse) Descriptor() ([]byte, []int) {
+	return file_alioth_v1_alert_proto_rawDescGZIP(), []int{53}
+}
+
+func (x *MoveAlertRuleResponse) GetRule() *AlertRuleItem {
+	if x != nil {
+		return x.Rule
+	}
+	return nil
+}
+
 // 更新规则状态。
 type UpdateAlertRuleStatusRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
@@ -3797,7 +3898,7 @@ type UpdateAlertRuleStatusRequest struct {
 
 func (x *UpdateAlertRuleStatusRequest) Reset() {
 	*x = UpdateAlertRuleStatusRequest{}
-	mi := &file_alioth_v1_alert_proto_msgTypes[52]
+	mi := &file_alioth_v1_alert_proto_msgTypes[54]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3809,7 +3910,7 @@ func (x *UpdateAlertRuleStatusRequest) String() string {
 func (*UpdateAlertRuleStatusRequest) ProtoMessage() {}
 
 func (x *UpdateAlertRuleStatusRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_alioth_v1_alert_proto_msgTypes[52]
+	mi := &file_alioth_v1_alert_proto_msgTypes[54]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3822,7 +3923,7 @@ func (x *UpdateAlertRuleStatusRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateAlertRuleStatusRequest.ProtoReflect.Descriptor instead.
 func (*UpdateAlertRuleStatusRequest) Descriptor() ([]byte, []int) {
-	return file_alioth_v1_alert_proto_rawDescGZIP(), []int{52}
+	return file_alioth_v1_alert_proto_rawDescGZIP(), []int{54}
 }
 
 func (x *UpdateAlertRuleStatusRequest) GetUid() string {
@@ -3850,7 +3951,7 @@ type UpdateAlertRuleStatusResponse struct {
 
 func (x *UpdateAlertRuleStatusResponse) Reset() {
 	*x = UpdateAlertRuleStatusResponse{}
-	mi := &file_alioth_v1_alert_proto_msgTypes[53]
+	mi := &file_alioth_v1_alert_proto_msgTypes[55]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3862,7 +3963,7 @@ func (x *UpdateAlertRuleStatusResponse) String() string {
 func (*UpdateAlertRuleStatusResponse) ProtoMessage() {}
 
 func (x *UpdateAlertRuleStatusResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_alioth_v1_alert_proto_msgTypes[53]
+	mi := &file_alioth_v1_alert_proto_msgTypes[55]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3875,7 +3976,7 @@ func (x *UpdateAlertRuleStatusResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateAlertRuleStatusResponse.ProtoReflect.Descriptor instead.
 func (*UpdateAlertRuleStatusResponse) Descriptor() ([]byte, []int) {
-	return file_alioth_v1_alert_proto_rawDescGZIP(), []int{53}
+	return file_alioth_v1_alert_proto_rawDescGZIP(), []int{55}
 }
 
 func (x *UpdateAlertRuleStatusResponse) GetRule() *AlertRuleItem {
@@ -3896,7 +3997,7 @@ type DeleteAlertRuleRequest struct {
 
 func (x *DeleteAlertRuleRequest) Reset() {
 	*x = DeleteAlertRuleRequest{}
-	mi := &file_alioth_v1_alert_proto_msgTypes[54]
+	mi := &file_alioth_v1_alert_proto_msgTypes[56]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3908,7 +4009,7 @@ func (x *DeleteAlertRuleRequest) String() string {
 func (*DeleteAlertRuleRequest) ProtoMessage() {}
 
 func (x *DeleteAlertRuleRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_alioth_v1_alert_proto_msgTypes[54]
+	mi := &file_alioth_v1_alert_proto_msgTypes[56]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3921,7 +4022,7 @@ func (x *DeleteAlertRuleRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteAlertRuleRequest.ProtoReflect.Descriptor instead.
 func (*DeleteAlertRuleRequest) Descriptor() ([]byte, []int) {
-	return file_alioth_v1_alert_proto_rawDescGZIP(), []int{54}
+	return file_alioth_v1_alert_proto_rawDescGZIP(), []int{56}
 }
 
 func (x *DeleteAlertRuleRequest) GetUid() string {
@@ -3940,7 +4041,7 @@ type DeleteAlertRuleResponse struct {
 
 func (x *DeleteAlertRuleResponse) Reset() {
 	*x = DeleteAlertRuleResponse{}
-	mi := &file_alioth_v1_alert_proto_msgTypes[55]
+	mi := &file_alioth_v1_alert_proto_msgTypes[57]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3952,7 +4053,7 @@ func (x *DeleteAlertRuleResponse) String() string {
 func (*DeleteAlertRuleResponse) ProtoMessage() {}
 
 func (x *DeleteAlertRuleResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_alioth_v1_alert_proto_msgTypes[55]
+	mi := &file_alioth_v1_alert_proto_msgTypes[57]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3965,7 +4066,7 @@ func (x *DeleteAlertRuleResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteAlertRuleResponse.ProtoReflect.Descriptor instead.
 func (*DeleteAlertRuleResponse) Descriptor() ([]byte, []int) {
-	return file_alioth_v1_alert_proto_rawDescGZIP(), []int{55}
+	return file_alioth_v1_alert_proto_rawDescGZIP(), []int{57}
 }
 
 // 要查询的规则。
@@ -3979,7 +4080,7 @@ type GetAlertRuleRequest struct {
 
 func (x *GetAlertRuleRequest) Reset() {
 	*x = GetAlertRuleRequest{}
-	mi := &file_alioth_v1_alert_proto_msgTypes[56]
+	mi := &file_alioth_v1_alert_proto_msgTypes[58]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3991,7 +4092,7 @@ func (x *GetAlertRuleRequest) String() string {
 func (*GetAlertRuleRequest) ProtoMessage() {}
 
 func (x *GetAlertRuleRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_alioth_v1_alert_proto_msgTypes[56]
+	mi := &file_alioth_v1_alert_proto_msgTypes[58]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4004,7 +4105,7 @@ func (x *GetAlertRuleRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetAlertRuleRequest.ProtoReflect.Descriptor instead.
 func (*GetAlertRuleRequest) Descriptor() ([]byte, []int) {
-	return file_alioth_v1_alert_proto_rawDescGZIP(), []int{56}
+	return file_alioth_v1_alert_proto_rawDescGZIP(), []int{58}
 }
 
 func (x *GetAlertRuleRequest) GetUid() string {
@@ -4025,7 +4126,7 @@ type GetAlertRuleResponse struct {
 
 func (x *GetAlertRuleResponse) Reset() {
 	*x = GetAlertRuleResponse{}
-	mi := &file_alioth_v1_alert_proto_msgTypes[57]
+	mi := &file_alioth_v1_alert_proto_msgTypes[59]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4037,7 +4138,7 @@ func (x *GetAlertRuleResponse) String() string {
 func (*GetAlertRuleResponse) ProtoMessage() {}
 
 func (x *GetAlertRuleResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_alioth_v1_alert_proto_msgTypes[57]
+	mi := &file_alioth_v1_alert_proto_msgTypes[59]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4050,7 +4151,7 @@ func (x *GetAlertRuleResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetAlertRuleResponse.ProtoReflect.Descriptor instead.
 func (*GetAlertRuleResponse) Descriptor() ([]byte, []int) {
-	return file_alioth_v1_alert_proto_rawDescGZIP(), []int{57}
+	return file_alioth_v1_alert_proto_rawDescGZIP(), []int{59}
 }
 
 func (x *GetAlertRuleResponse) GetRule() *AlertRuleItem {
@@ -4079,7 +4180,7 @@ type ListAlertRulesRequest struct {
 
 func (x *ListAlertRulesRequest) Reset() {
 	*x = ListAlertRulesRequest{}
-	mi := &file_alioth_v1_alert_proto_msgTypes[58]
+	mi := &file_alioth_v1_alert_proto_msgTypes[60]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4091,7 +4192,7 @@ func (x *ListAlertRulesRequest) String() string {
 func (*ListAlertRulesRequest) ProtoMessage() {}
 
 func (x *ListAlertRulesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_alioth_v1_alert_proto_msgTypes[58]
+	mi := &file_alioth_v1_alert_proto_msgTypes[60]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4104,7 +4205,7 @@ func (x *ListAlertRulesRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListAlertRulesRequest.ProtoReflect.Descriptor instead.
 func (*ListAlertRulesRequest) Descriptor() ([]byte, []int) {
-	return file_alioth_v1_alert_proto_rawDescGZIP(), []int{58}
+	return file_alioth_v1_alert_proto_rawDescGZIP(), []int{60}
 }
 
 func (x *ListAlertRulesRequest) GetPage() int32 {
@@ -4159,7 +4260,7 @@ type ListAlertRulesResponse struct {
 
 func (x *ListAlertRulesResponse) Reset() {
 	*x = ListAlertRulesResponse{}
-	mi := &file_alioth_v1_alert_proto_msgTypes[59]
+	mi := &file_alioth_v1_alert_proto_msgTypes[61]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4171,7 +4272,7 @@ func (x *ListAlertRulesResponse) String() string {
 func (*ListAlertRulesResponse) ProtoMessage() {}
 
 func (x *ListAlertRulesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_alioth_v1_alert_proto_msgTypes[59]
+	mi := &file_alioth_v1_alert_proto_msgTypes[61]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4184,7 +4285,7 @@ func (x *ListAlertRulesResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListAlertRulesResponse.ProtoReflect.Descriptor instead.
 func (*ListAlertRulesResponse) Descriptor() ([]byte, []int) {
-	return file_alioth_v1_alert_proto_rawDescGZIP(), []int{59}
+	return file_alioth_v1_alert_proto_rawDescGZIP(), []int{61}
 }
 
 func (x *ListAlertRulesResponse) GetItems() []*AlertRuleItem {
@@ -4228,7 +4329,7 @@ type LabelOptionItem struct {
 
 func (x *LabelOptionItem) Reset() {
 	*x = LabelOptionItem{}
-	mi := &file_alioth_v1_alert_proto_msgTypes[60]
+	mi := &file_alioth_v1_alert_proto_msgTypes[62]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4240,7 +4341,7 @@ func (x *LabelOptionItem) String() string {
 func (*LabelOptionItem) ProtoMessage() {}
 
 func (x *LabelOptionItem) ProtoReflect() protoreflect.Message {
-	mi := &file_alioth_v1_alert_proto_msgTypes[60]
+	mi := &file_alioth_v1_alert_proto_msgTypes[62]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4253,7 +4354,7 @@ func (x *LabelOptionItem) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use LabelOptionItem.ProtoReflect.Descriptor instead.
 func (*LabelOptionItem) Descriptor() ([]byte, []int) {
-	return file_alioth_v1_alert_proto_rawDescGZIP(), []int{60}
+	return file_alioth_v1_alert_proto_rawDescGZIP(), []int{62}
 }
 
 func (x *LabelOptionItem) GetKey() string {
@@ -4279,7 +4380,7 @@ type ListLabelOptionsRequest struct {
 
 func (x *ListLabelOptionsRequest) Reset() {
 	*x = ListLabelOptionsRequest{}
-	mi := &file_alioth_v1_alert_proto_msgTypes[61]
+	mi := &file_alioth_v1_alert_proto_msgTypes[63]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4291,7 +4392,7 @@ func (x *ListLabelOptionsRequest) String() string {
 func (*ListLabelOptionsRequest) ProtoMessage() {}
 
 func (x *ListLabelOptionsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_alioth_v1_alert_proto_msgTypes[61]
+	mi := &file_alioth_v1_alert_proto_msgTypes[63]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4304,7 +4405,7 @@ func (x *ListLabelOptionsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListLabelOptionsRequest.ProtoReflect.Descriptor instead.
 func (*ListLabelOptionsRequest) Descriptor() ([]byte, []int) {
-	return file_alioth_v1_alert_proto_rawDescGZIP(), []int{61}
+	return file_alioth_v1_alert_proto_rawDescGZIP(), []int{63}
 }
 
 // 租户标签集合。
@@ -4318,7 +4419,7 @@ type ListLabelOptionsResponse struct {
 
 func (x *ListLabelOptionsResponse) Reset() {
 	*x = ListLabelOptionsResponse{}
-	mi := &file_alioth_v1_alert_proto_msgTypes[62]
+	mi := &file_alioth_v1_alert_proto_msgTypes[64]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4330,7 +4431,7 @@ func (x *ListLabelOptionsResponse) String() string {
 func (*ListLabelOptionsResponse) ProtoMessage() {}
 
 func (x *ListLabelOptionsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_alioth_v1_alert_proto_msgTypes[62]
+	mi := &file_alioth_v1_alert_proto_msgTypes[64]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4343,7 +4444,7 @@ func (x *ListLabelOptionsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListLabelOptionsResponse.ProtoReflect.Descriptor instead.
 func (*ListLabelOptionsResponse) Descriptor() ([]byte, []int) {
-	return file_alioth_v1_alert_proto_rawDescGZIP(), []int{62}
+	return file_alioth_v1_alert_proto_rawDescGZIP(), []int{64}
 }
 
 func (x *ListLabelOptionsResponse) GetItems() []*LabelOptionItem {
@@ -4374,7 +4475,7 @@ type AlertDictionaryItem struct {
 
 func (x *AlertDictionaryItem) Reset() {
 	*x = AlertDictionaryItem{}
-	mi := &file_alioth_v1_alert_proto_msgTypes[63]
+	mi := &file_alioth_v1_alert_proto_msgTypes[65]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4386,7 +4487,7 @@ func (x *AlertDictionaryItem) String() string {
 func (*AlertDictionaryItem) ProtoMessage() {}
 
 func (x *AlertDictionaryItem) ProtoReflect() protoreflect.Message {
-	mi := &file_alioth_v1_alert_proto_msgTypes[63]
+	mi := &file_alioth_v1_alert_proto_msgTypes[65]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4399,7 +4500,7 @@ func (x *AlertDictionaryItem) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AlertDictionaryItem.ProtoReflect.Descriptor instead.
 func (*AlertDictionaryItem) Descriptor() ([]byte, []int) {
-	return file_alioth_v1_alert_proto_rawDescGZIP(), []int{63}
+	return file_alioth_v1_alert_proto_rawDescGZIP(), []int{65}
 }
 
 func (x *AlertDictionaryItem) GetUid() string {
@@ -4461,7 +4562,7 @@ type CreateAlertDictionaryRequest struct {
 
 func (x *CreateAlertDictionaryRequest) Reset() {
 	*x = CreateAlertDictionaryRequest{}
-	mi := &file_alioth_v1_alert_proto_msgTypes[64]
+	mi := &file_alioth_v1_alert_proto_msgTypes[66]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4473,7 +4574,7 @@ func (x *CreateAlertDictionaryRequest) String() string {
 func (*CreateAlertDictionaryRequest) ProtoMessage() {}
 
 func (x *CreateAlertDictionaryRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_alioth_v1_alert_proto_msgTypes[64]
+	mi := &file_alioth_v1_alert_proto_msgTypes[66]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4486,7 +4587,7 @@ func (x *CreateAlertDictionaryRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateAlertDictionaryRequest.ProtoReflect.Descriptor instead.
 func (*CreateAlertDictionaryRequest) Descriptor() ([]byte, []int) {
-	return file_alioth_v1_alert_proto_rawDescGZIP(), []int{64}
+	return file_alioth_v1_alert_proto_rawDescGZIP(), []int{66}
 }
 
 func (x *CreateAlertDictionaryRequest) GetName() string {
@@ -4528,7 +4629,7 @@ type CreateAlertDictionaryResponse struct {
 
 func (x *CreateAlertDictionaryResponse) Reset() {
 	*x = CreateAlertDictionaryResponse{}
-	mi := &file_alioth_v1_alert_proto_msgTypes[65]
+	mi := &file_alioth_v1_alert_proto_msgTypes[67]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4540,7 +4641,7 @@ func (x *CreateAlertDictionaryResponse) String() string {
 func (*CreateAlertDictionaryResponse) ProtoMessage() {}
 
 func (x *CreateAlertDictionaryResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_alioth_v1_alert_proto_msgTypes[65]
+	mi := &file_alioth_v1_alert_proto_msgTypes[67]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4553,7 +4654,7 @@ func (x *CreateAlertDictionaryResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateAlertDictionaryResponse.ProtoReflect.Descriptor instead.
 func (*CreateAlertDictionaryResponse) Descriptor() ([]byte, []int) {
-	return file_alioth_v1_alert_proto_rawDescGZIP(), []int{65}
+	return file_alioth_v1_alert_proto_rawDescGZIP(), []int{67}
 }
 
 func (x *CreateAlertDictionaryResponse) GetDictionary() *AlertDictionaryItem {
@@ -4580,7 +4681,7 @@ type UpdateAlertDictionaryRequest struct {
 
 func (x *UpdateAlertDictionaryRequest) Reset() {
 	*x = UpdateAlertDictionaryRequest{}
-	mi := &file_alioth_v1_alert_proto_msgTypes[66]
+	mi := &file_alioth_v1_alert_proto_msgTypes[68]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4592,7 +4693,7 @@ func (x *UpdateAlertDictionaryRequest) String() string {
 func (*UpdateAlertDictionaryRequest) ProtoMessage() {}
 
 func (x *UpdateAlertDictionaryRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_alioth_v1_alert_proto_msgTypes[66]
+	mi := &file_alioth_v1_alert_proto_msgTypes[68]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4605,7 +4706,7 @@ func (x *UpdateAlertDictionaryRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateAlertDictionaryRequest.ProtoReflect.Descriptor instead.
 func (*UpdateAlertDictionaryRequest) Descriptor() ([]byte, []int) {
-	return file_alioth_v1_alert_proto_rawDescGZIP(), []int{66}
+	return file_alioth_v1_alert_proto_rawDescGZIP(), []int{68}
 }
 
 func (x *UpdateAlertDictionaryRequest) GetUid() string {
@@ -4647,7 +4748,7 @@ type UpdateAlertDictionaryResponse struct {
 
 func (x *UpdateAlertDictionaryResponse) Reset() {
 	*x = UpdateAlertDictionaryResponse{}
-	mi := &file_alioth_v1_alert_proto_msgTypes[67]
+	mi := &file_alioth_v1_alert_proto_msgTypes[69]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4659,7 +4760,7 @@ func (x *UpdateAlertDictionaryResponse) String() string {
 func (*UpdateAlertDictionaryResponse) ProtoMessage() {}
 
 func (x *UpdateAlertDictionaryResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_alioth_v1_alert_proto_msgTypes[67]
+	mi := &file_alioth_v1_alert_proto_msgTypes[69]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4672,7 +4773,7 @@ func (x *UpdateAlertDictionaryResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateAlertDictionaryResponse.ProtoReflect.Descriptor instead.
 func (*UpdateAlertDictionaryResponse) Descriptor() ([]byte, []int) {
-	return file_alioth_v1_alert_proto_rawDescGZIP(), []int{67}
+	return file_alioth_v1_alert_proto_rawDescGZIP(), []int{69}
 }
 
 func (x *UpdateAlertDictionaryResponse) GetDictionary() *AlertDictionaryItem {
@@ -4695,7 +4796,7 @@ type UpdateAlertDictionaryStatusRequest struct {
 
 func (x *UpdateAlertDictionaryStatusRequest) Reset() {
 	*x = UpdateAlertDictionaryStatusRequest{}
-	mi := &file_alioth_v1_alert_proto_msgTypes[68]
+	mi := &file_alioth_v1_alert_proto_msgTypes[70]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4707,7 +4808,7 @@ func (x *UpdateAlertDictionaryStatusRequest) String() string {
 func (*UpdateAlertDictionaryStatusRequest) ProtoMessage() {}
 
 func (x *UpdateAlertDictionaryStatusRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_alioth_v1_alert_proto_msgTypes[68]
+	mi := &file_alioth_v1_alert_proto_msgTypes[70]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4720,7 +4821,7 @@ func (x *UpdateAlertDictionaryStatusRequest) ProtoReflect() protoreflect.Message
 
 // Deprecated: Use UpdateAlertDictionaryStatusRequest.ProtoReflect.Descriptor instead.
 func (*UpdateAlertDictionaryStatusRequest) Descriptor() ([]byte, []int) {
-	return file_alioth_v1_alert_proto_rawDescGZIP(), []int{68}
+	return file_alioth_v1_alert_proto_rawDescGZIP(), []int{70}
 }
 
 func (x *UpdateAlertDictionaryStatusRequest) GetUid() string {
@@ -4748,7 +4849,7 @@ type UpdateAlertDictionaryStatusResponse struct {
 
 func (x *UpdateAlertDictionaryStatusResponse) Reset() {
 	*x = UpdateAlertDictionaryStatusResponse{}
-	mi := &file_alioth_v1_alert_proto_msgTypes[69]
+	mi := &file_alioth_v1_alert_proto_msgTypes[71]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4760,7 +4861,7 @@ func (x *UpdateAlertDictionaryStatusResponse) String() string {
 func (*UpdateAlertDictionaryStatusResponse) ProtoMessage() {}
 
 func (x *UpdateAlertDictionaryStatusResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_alioth_v1_alert_proto_msgTypes[69]
+	mi := &file_alioth_v1_alert_proto_msgTypes[71]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4773,7 +4874,7 @@ func (x *UpdateAlertDictionaryStatusResponse) ProtoReflect() protoreflect.Messag
 
 // Deprecated: Use UpdateAlertDictionaryStatusResponse.ProtoReflect.Descriptor instead.
 func (*UpdateAlertDictionaryStatusResponse) Descriptor() ([]byte, []int) {
-	return file_alioth_v1_alert_proto_rawDescGZIP(), []int{69}
+	return file_alioth_v1_alert_proto_rawDescGZIP(), []int{71}
 }
 
 func (x *UpdateAlertDictionaryStatusResponse) GetDictionary() *AlertDictionaryItem {
@@ -4794,7 +4895,7 @@ type DeleteAlertDictionaryRequest struct {
 
 func (x *DeleteAlertDictionaryRequest) Reset() {
 	*x = DeleteAlertDictionaryRequest{}
-	mi := &file_alioth_v1_alert_proto_msgTypes[70]
+	mi := &file_alioth_v1_alert_proto_msgTypes[72]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4806,7 +4907,7 @@ func (x *DeleteAlertDictionaryRequest) String() string {
 func (*DeleteAlertDictionaryRequest) ProtoMessage() {}
 
 func (x *DeleteAlertDictionaryRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_alioth_v1_alert_proto_msgTypes[70]
+	mi := &file_alioth_v1_alert_proto_msgTypes[72]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4819,7 +4920,7 @@ func (x *DeleteAlertDictionaryRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteAlertDictionaryRequest.ProtoReflect.Descriptor instead.
 func (*DeleteAlertDictionaryRequest) Descriptor() ([]byte, []int) {
-	return file_alioth_v1_alert_proto_rawDescGZIP(), []int{70}
+	return file_alioth_v1_alert_proto_rawDescGZIP(), []int{72}
 }
 
 func (x *DeleteAlertDictionaryRequest) GetUid() string {
@@ -4838,7 +4939,7 @@ type DeleteAlertDictionaryResponse struct {
 
 func (x *DeleteAlertDictionaryResponse) Reset() {
 	*x = DeleteAlertDictionaryResponse{}
-	mi := &file_alioth_v1_alert_proto_msgTypes[71]
+	mi := &file_alioth_v1_alert_proto_msgTypes[73]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4850,7 +4951,7 @@ func (x *DeleteAlertDictionaryResponse) String() string {
 func (*DeleteAlertDictionaryResponse) ProtoMessage() {}
 
 func (x *DeleteAlertDictionaryResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_alioth_v1_alert_proto_msgTypes[71]
+	mi := &file_alioth_v1_alert_proto_msgTypes[73]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4863,7 +4964,7 @@ func (x *DeleteAlertDictionaryResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteAlertDictionaryResponse.ProtoReflect.Descriptor instead.
 func (*DeleteAlertDictionaryResponse) Descriptor() ([]byte, []int) {
-	return file_alioth_v1_alert_proto_rawDescGZIP(), []int{71}
+	return file_alioth_v1_alert_proto_rawDescGZIP(), []int{73}
 }
 
 // 字典项分页查询。
@@ -4883,7 +4984,7 @@ type ListAlertDictionariesRequest struct {
 
 func (x *ListAlertDictionariesRequest) Reset() {
 	*x = ListAlertDictionariesRequest{}
-	mi := &file_alioth_v1_alert_proto_msgTypes[72]
+	mi := &file_alioth_v1_alert_proto_msgTypes[74]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4895,7 +4996,7 @@ func (x *ListAlertDictionariesRequest) String() string {
 func (*ListAlertDictionariesRequest) ProtoMessage() {}
 
 func (x *ListAlertDictionariesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_alioth_v1_alert_proto_msgTypes[72]
+	mi := &file_alioth_v1_alert_proto_msgTypes[74]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4908,7 +5009,7 @@ func (x *ListAlertDictionariesRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListAlertDictionariesRequest.ProtoReflect.Descriptor instead.
 func (*ListAlertDictionariesRequest) Descriptor() ([]byte, []int) {
-	return file_alioth_v1_alert_proto_rawDescGZIP(), []int{72}
+	return file_alioth_v1_alert_proto_rawDescGZIP(), []int{74}
 }
 
 func (x *ListAlertDictionariesRequest) GetPage() int32 {
@@ -4956,7 +5057,7 @@ type ListAlertDictionariesResponse struct {
 
 func (x *ListAlertDictionariesResponse) Reset() {
 	*x = ListAlertDictionariesResponse{}
-	mi := &file_alioth_v1_alert_proto_msgTypes[73]
+	mi := &file_alioth_v1_alert_proto_msgTypes[75]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4968,7 +5069,7 @@ func (x *ListAlertDictionariesResponse) String() string {
 func (*ListAlertDictionariesResponse) ProtoMessage() {}
 
 func (x *ListAlertDictionariesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_alioth_v1_alert_proto_msgTypes[73]
+	mi := &file_alioth_v1_alert_proto_msgTypes[75]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4981,7 +5082,7 @@ func (x *ListAlertDictionariesResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListAlertDictionariesResponse.ProtoReflect.Descriptor instead.
 func (*ListAlertDictionariesResponse) Descriptor() ([]byte, []int) {
-	return file_alioth_v1_alert_proto_rawDescGZIP(), []int{73}
+	return file_alioth_v1_alert_proto_rawDescGZIP(), []int{75}
 }
 
 func (x *ListAlertDictionariesResponse) GetItems() []*AlertDictionaryItem {
@@ -5320,6 +5421,11 @@ const file_alioth_v1_alert_proto_rawDesc = "" +
 	"MIN_RTT_MSR\n" +
 	"MAX_RTT_MSR\fANSWER_COUNTR\vprobeMetricJ\x04\b\x04\x10\x05J\x04\b\f\x10\rR\x04typeR\x17notification_group_uids\"G\n" +
 	"\x17UpdateAlertRuleResponse\x12,\n" +
+	"\x04rule\x18\x01 \x01(\v2\x18.alioth.v1.AlertRuleItemR\x04rule\"W\n" +
+	"\x14MoveAlertRuleRequest\x12\x19\n" +
+	"\x03uid\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x03uid\x12$\n" +
+	"\tgroup_uid\x18\x02 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\bgroupUid\"E\n" +
+	"\x15MoveAlertRuleResponse\x12,\n" +
 	"\x04rule\x18\x01 \x01(\v2\x18.alioth.v1.AlertRuleItemR\x04rule\"j\n" +
 	"\x1cUpdateAlertRuleStatusRequest\x12\x19\n" +
 	"\x03uid\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x03uid\x12/\n" +
@@ -5414,7 +5520,7 @@ const file_alioth_v1_alert_proto_rawDesc = "" +
 	"\vQueryMetric\x12\x1d.alioth.v1.QueryMetricRequest\x1a\x1e.alioth.v1.QueryMetricResponse\"!\x82\xd3\xe4\x93\x02\x1b:\x01*\"\x16/v1/metric-query/query\x12\x84\x01\n" +
 	"\x10QueryMetricRange\x12\".alioth.v1.QueryMetricRangeRequest\x1a#.alioth.v1.QueryMetricRangeResponse\"'\x82\xd3\xe4\x93\x02!:\x01*\"\x1c/v1/metric-query/query-range\x12l\n" +
 	"\n" +
-	"ProxyQuery\x12\x1c.alioth.v1.ProxyQueryRequest\x1a\x1d.alioth.v1.ProxyQueryResponse\"!\x82\xd3\xe4\x93\x02\x1b:\x01*\"\x16/v1/metric-query/proxy2\xc0\f\n" +
+	"ProxyQuery\x12\x1c.alioth.v1.ProxyQueryRequest\x1a\x1d.alioth.v1.ProxyQueryResponse\"!\x82\xd3\xe4\x93\x02\x1b:\x01*\"\x16/v1/metric-query/proxy2\xbb\r\n" +
 	"\x10AlertRuleService\x12\x88\x01\n" +
 	"\x14CreateAlertRuleGroup\x12&.alioth.v1.CreateAlertRuleGroupRequest\x1a'.alioth.v1.CreateAlertRuleGroupResponse\"\x1f\x82\xd3\xe4\x93\x02\x19:\x01*\"\x14/v1/alert-rule-group\x12\x8e\x01\n" +
 	"\x14UpdateAlertRuleGroup\x12&.alioth.v1.UpdateAlertRuleGroupRequest\x1a'.alioth.v1.UpdateAlertRuleGroupResponse\"%\x82\xd3\xe4\x93\x02\x1f:\x01*\x1a\x1a/v1/alert-rule-group/{uid}\x12\xa7\x01\n" +
@@ -5422,7 +5528,8 @@ const file_alioth_v1_alert_proto_rawDesc = "" +
 	"\x14DeleteAlertRuleGroup\x12&.alioth.v1.DeleteAlertRuleGroupRequest\x1a'.alioth.v1.DeleteAlertRuleGroupResponse\"\"\x82\xd3\xe4\x93\x02\x1c*\x1a/v1/alert-rule-group/{uid}\x12\x83\x01\n" +
 	"\x13ListAlertRuleGroups\x12%.alioth.v1.ListAlertRuleGroupsRequest\x1a&.alioth.v1.ListAlertRuleGroupsResponse\"\x1d\x82\xd3\xe4\x93\x02\x17\x12\x15/v1/alert-rule-groups\x12s\n" +
 	"\x0fCreateAlertRule\x12!.alioth.v1.CreateAlertRuleRequest\x1a\".alioth.v1.CreateAlertRuleResponse\"\x19\x82\xd3\xe4\x93\x02\x13:\x01*\"\x0e/v1/alert-rule\x12y\n" +
-	"\x0fUpdateAlertRule\x12!.alioth.v1.UpdateAlertRuleRequest\x1a\".alioth.v1.UpdateAlertRuleResponse\"\x1f\x82\xd3\xe4\x93\x02\x19:\x01*\x1a\x14/v1/alert-rule/{uid}\x12\x92\x01\n" +
+	"\x0fUpdateAlertRule\x12!.alioth.v1.UpdateAlertRuleRequest\x1a\".alioth.v1.UpdateAlertRuleResponse\"\x1f\x82\xd3\xe4\x93\x02\x19:\x01*\x1a\x14/v1/alert-rule/{uid}\x12y\n" +
+	"\rMoveAlertRule\x12\x1f.alioth.v1.MoveAlertRuleRequest\x1a .alioth.v1.MoveAlertRuleResponse\"%\x82\xd3\xe4\x93\x02\x1f:\x01*\x1a\x1a/v1/alert-rule/{uid}/group\x12\x92\x01\n" +
 	"\x15UpdateAlertRuleStatus\x12'.alioth.v1.UpdateAlertRuleStatusRequest\x1a(.alioth.v1.UpdateAlertRuleStatusResponse\"&\x82\xd3\xe4\x93\x02 :\x01*\x1a\x1b/v1/alert-rule/{uid}/status\x12v\n" +
 	"\x0fDeleteAlertRule\x12!.alioth.v1.DeleteAlertRuleRequest\x1a\".alioth.v1.DeleteAlertRuleResponse\"\x1c\x82\xd3\xe4\x93\x02\x16*\x14/v1/alert-rule/{uid}\x12m\n" +
 	"\fGetAlertRule\x12\x1e.alioth.v1.GetAlertRuleRequest\x1a\x1f.alioth.v1.GetAlertRuleResponse\"\x1c\x82\xd3\xe4\x93\x02\x16\x12\x14/v1/alert-rule/{uid}\x12n\n" +
@@ -5447,7 +5554,7 @@ func file_alioth_v1_alert_proto_rawDescGZIP() []byte {
 	return file_alioth_v1_alert_proto_rawDescData
 }
 
-var file_alioth_v1_alert_proto_msgTypes = make([]protoimpl.MessageInfo, 74)
+var file_alioth_v1_alert_proto_msgTypes = make([]protoimpl.MessageInfo, 76)
 var file_alioth_v1_alert_proto_goTypes = []any{
 	(*DatasourceItem)(nil),                      // 0: alioth.v1.DatasourceItem
 	(*CreateDatasourceRequest)(nil),             // 1: alioth.v1.CreateDatasourceRequest
@@ -5501,29 +5608,31 @@ var file_alioth_v1_alert_proto_goTypes = []any{
 	(*CreateAlertRuleResponse)(nil),             // 49: alioth.v1.CreateAlertRuleResponse
 	(*UpdateAlertRuleRequest)(nil),              // 50: alioth.v1.UpdateAlertRuleRequest
 	(*UpdateAlertRuleResponse)(nil),             // 51: alioth.v1.UpdateAlertRuleResponse
-	(*UpdateAlertRuleStatusRequest)(nil),        // 52: alioth.v1.UpdateAlertRuleStatusRequest
-	(*UpdateAlertRuleStatusResponse)(nil),       // 53: alioth.v1.UpdateAlertRuleStatusResponse
-	(*DeleteAlertRuleRequest)(nil),              // 54: alioth.v1.DeleteAlertRuleRequest
-	(*DeleteAlertRuleResponse)(nil),             // 55: alioth.v1.DeleteAlertRuleResponse
-	(*GetAlertRuleRequest)(nil),                 // 56: alioth.v1.GetAlertRuleRequest
-	(*GetAlertRuleResponse)(nil),                // 57: alioth.v1.GetAlertRuleResponse
-	(*ListAlertRulesRequest)(nil),               // 58: alioth.v1.ListAlertRulesRequest
-	(*ListAlertRulesResponse)(nil),              // 59: alioth.v1.ListAlertRulesResponse
-	(*LabelOptionItem)(nil),                     // 60: alioth.v1.LabelOptionItem
-	(*ListLabelOptionsRequest)(nil),             // 61: alioth.v1.ListLabelOptionsRequest
-	(*ListLabelOptionsResponse)(nil),            // 62: alioth.v1.ListLabelOptionsResponse
-	(*AlertDictionaryItem)(nil),                 // 63: alioth.v1.AlertDictionaryItem
-	(*CreateAlertDictionaryRequest)(nil),        // 64: alioth.v1.CreateAlertDictionaryRequest
-	(*CreateAlertDictionaryResponse)(nil),       // 65: alioth.v1.CreateAlertDictionaryResponse
-	(*UpdateAlertDictionaryRequest)(nil),        // 66: alioth.v1.UpdateAlertDictionaryRequest
-	(*UpdateAlertDictionaryResponse)(nil),       // 67: alioth.v1.UpdateAlertDictionaryResponse
-	(*UpdateAlertDictionaryStatusRequest)(nil),  // 68: alioth.v1.UpdateAlertDictionaryStatusRequest
-	(*UpdateAlertDictionaryStatusResponse)(nil), // 69: alioth.v1.UpdateAlertDictionaryStatusResponse
-	(*DeleteAlertDictionaryRequest)(nil),        // 70: alioth.v1.DeleteAlertDictionaryRequest
-	(*DeleteAlertDictionaryResponse)(nil),       // 71: alioth.v1.DeleteAlertDictionaryResponse
-	(*ListAlertDictionariesRequest)(nil),        // 72: alioth.v1.ListAlertDictionariesRequest
-	(*ListAlertDictionariesResponse)(nil),       // 73: alioth.v1.ListAlertDictionariesResponse
-	(*SelectItem)(nil),                          // 74: alioth.v1.SelectItem
+	(*MoveAlertRuleRequest)(nil),                // 52: alioth.v1.MoveAlertRuleRequest
+	(*MoveAlertRuleResponse)(nil),               // 53: alioth.v1.MoveAlertRuleResponse
+	(*UpdateAlertRuleStatusRequest)(nil),        // 54: alioth.v1.UpdateAlertRuleStatusRequest
+	(*UpdateAlertRuleStatusResponse)(nil),       // 55: alioth.v1.UpdateAlertRuleStatusResponse
+	(*DeleteAlertRuleRequest)(nil),              // 56: alioth.v1.DeleteAlertRuleRequest
+	(*DeleteAlertRuleResponse)(nil),             // 57: alioth.v1.DeleteAlertRuleResponse
+	(*GetAlertRuleRequest)(nil),                 // 58: alioth.v1.GetAlertRuleRequest
+	(*GetAlertRuleResponse)(nil),                // 59: alioth.v1.GetAlertRuleResponse
+	(*ListAlertRulesRequest)(nil),               // 60: alioth.v1.ListAlertRulesRequest
+	(*ListAlertRulesResponse)(nil),              // 61: alioth.v1.ListAlertRulesResponse
+	(*LabelOptionItem)(nil),                     // 62: alioth.v1.LabelOptionItem
+	(*ListLabelOptionsRequest)(nil),             // 63: alioth.v1.ListLabelOptionsRequest
+	(*ListLabelOptionsResponse)(nil),            // 64: alioth.v1.ListLabelOptionsResponse
+	(*AlertDictionaryItem)(nil),                 // 65: alioth.v1.AlertDictionaryItem
+	(*CreateAlertDictionaryRequest)(nil),        // 66: alioth.v1.CreateAlertDictionaryRequest
+	(*CreateAlertDictionaryResponse)(nil),       // 67: alioth.v1.CreateAlertDictionaryResponse
+	(*UpdateAlertDictionaryRequest)(nil),        // 68: alioth.v1.UpdateAlertDictionaryRequest
+	(*UpdateAlertDictionaryResponse)(nil),       // 69: alioth.v1.UpdateAlertDictionaryResponse
+	(*UpdateAlertDictionaryStatusRequest)(nil),  // 70: alioth.v1.UpdateAlertDictionaryStatusRequest
+	(*UpdateAlertDictionaryStatusResponse)(nil), // 71: alioth.v1.UpdateAlertDictionaryStatusResponse
+	(*DeleteAlertDictionaryRequest)(nil),        // 72: alioth.v1.DeleteAlertDictionaryRequest
+	(*DeleteAlertDictionaryResponse)(nil),       // 73: alioth.v1.DeleteAlertDictionaryResponse
+	(*ListAlertDictionariesRequest)(nil),        // 74: alioth.v1.ListAlertDictionariesRequest
+	(*ListAlertDictionariesResponse)(nil),       // 75: alioth.v1.ListAlertDictionariesResponse
+	(*SelectItem)(nil),                          // 76: alioth.v1.SelectItem
 }
 var file_alioth_v1_alert_proto_depIdxs = []int32{
 	0,  // 0: alioth.v1.CreateDatasourceResponse.datasource:type_name -> alioth.v1.DatasourceItem
@@ -5531,7 +5640,7 @@ var file_alioth_v1_alert_proto_depIdxs = []int32{
 	0,  // 2: alioth.v1.UpdateDatasourceStatusResponse.datasource:type_name -> alioth.v1.DatasourceItem
 	0,  // 3: alioth.v1.GetDatasourceResponse.datasource:type_name -> alioth.v1.DatasourceItem
 	0,  // 4: alioth.v1.ListDatasourcesResponse.items:type_name -> alioth.v1.DatasourceItem
-	74, // 5: alioth.v1.SelectDatasourcesResponse.items:type_name -> alioth.v1.SelectItem
+	76, // 5: alioth.v1.SelectDatasourcesResponse.items:type_name -> alioth.v1.SelectItem
 	18, // 6: alioth.v1.GetDatasourceMetadataResponse.items:type_name -> alioth.v1.DatasourceMetadataItem
 	19, // 7: alioth.v1.GetDatasourceMetadataResponse.nodes:type_name -> alioth.v1.DatasourceMetadataNode
 	22, // 8: alioth.v1.ListDatasourceMetricsResponse.metrics:type_name -> alioth.v1.DatasourceMetricItem
@@ -5547,81 +5656,84 @@ var file_alioth_v1_alert_proto_depIdxs = []int32{
 	44, // 18: alioth.v1.UpdateAlertRuleRequest.levels:type_name -> alioth.v1.AlertRuleLevelInput
 	46, // 19: alioth.v1.UpdateAlertRuleRequest.variables:type_name -> alioth.v1.AlertRuleVariableInput
 	47, // 20: alioth.v1.UpdateAlertRuleResponse.rule:type_name -> alioth.v1.AlertRuleItem
-	47, // 21: alioth.v1.UpdateAlertRuleStatusResponse.rule:type_name -> alioth.v1.AlertRuleItem
-	47, // 22: alioth.v1.GetAlertRuleResponse.rule:type_name -> alioth.v1.AlertRuleItem
-	47, // 23: alioth.v1.ListAlertRulesResponse.items:type_name -> alioth.v1.AlertRuleItem
-	60, // 24: alioth.v1.ListLabelOptionsResponse.items:type_name -> alioth.v1.LabelOptionItem
-	63, // 25: alioth.v1.CreateAlertDictionaryResponse.dictionary:type_name -> alioth.v1.AlertDictionaryItem
-	63, // 26: alioth.v1.UpdateAlertDictionaryResponse.dictionary:type_name -> alioth.v1.AlertDictionaryItem
-	63, // 27: alioth.v1.UpdateAlertDictionaryStatusResponse.dictionary:type_name -> alioth.v1.AlertDictionaryItem
-	63, // 28: alioth.v1.ListAlertDictionariesResponse.items:type_name -> alioth.v1.AlertDictionaryItem
-	1,  // 29: alioth.v1.DatasourceService.CreateDatasource:input_type -> alioth.v1.CreateDatasourceRequest
-	3,  // 30: alioth.v1.DatasourceService.UpdateDatasource:input_type -> alioth.v1.UpdateDatasourceRequest
-	5,  // 31: alioth.v1.DatasourceService.UpdateDatasourceStatus:input_type -> alioth.v1.UpdateDatasourceStatusRequest
-	7,  // 32: alioth.v1.DatasourceService.DeleteDatasource:input_type -> alioth.v1.DeleteDatasourceRequest
-	9,  // 33: alioth.v1.DatasourceService.GetDatasource:input_type -> alioth.v1.GetDatasourceRequest
-	11, // 34: alioth.v1.DatasourceService.ListDatasources:input_type -> alioth.v1.ListDatasourcesRequest
-	13, // 35: alioth.v1.DatasourceService.SelectDatasources:input_type -> alioth.v1.SelectDatasourcesRequest
-	15, // 36: alioth.v1.DatasourceService.GetDatasourceStatus:input_type -> alioth.v1.GetDatasourceStatusRequest
-	17, // 37: alioth.v1.DatasourceService.GetDatasourceMetadata:input_type -> alioth.v1.GetDatasourceMetadataRequest
-	21, // 38: alioth.v1.DatasourceService.ListDatasourceMetrics:input_type -> alioth.v1.ListDatasourceMetricsRequest
-	24, // 39: alioth.v1.DatasourceService.GetDatasourceMetric:input_type -> alioth.v1.GetDatasourceMetricRequest
-	26, // 40: alioth.v1.MetricQueryService.QueryMetric:input_type -> alioth.v1.QueryMetricRequest
-	28, // 41: alioth.v1.MetricQueryService.QueryMetricRange:input_type -> alioth.v1.QueryMetricRangeRequest
-	30, // 42: alioth.v1.MetricQueryService.ProxyQuery:input_type -> alioth.v1.ProxyQueryRequest
-	33, // 43: alioth.v1.AlertRuleService.CreateAlertRuleGroup:input_type -> alioth.v1.CreateAlertRuleGroupRequest
-	35, // 44: alioth.v1.AlertRuleService.UpdateAlertRuleGroup:input_type -> alioth.v1.UpdateAlertRuleGroupRequest
-	37, // 45: alioth.v1.AlertRuleService.UpdateAlertRuleGroupStatus:input_type -> alioth.v1.UpdateAlertRuleGroupStatusRequest
-	39, // 46: alioth.v1.AlertRuleService.DeleteAlertRuleGroup:input_type -> alioth.v1.DeleteAlertRuleGroupRequest
-	41, // 47: alioth.v1.AlertRuleService.ListAlertRuleGroups:input_type -> alioth.v1.ListAlertRuleGroupsRequest
-	48, // 48: alioth.v1.AlertRuleService.CreateAlertRule:input_type -> alioth.v1.CreateAlertRuleRequest
-	50, // 49: alioth.v1.AlertRuleService.UpdateAlertRule:input_type -> alioth.v1.UpdateAlertRuleRequest
-	52, // 50: alioth.v1.AlertRuleService.UpdateAlertRuleStatus:input_type -> alioth.v1.UpdateAlertRuleStatusRequest
-	54, // 51: alioth.v1.AlertRuleService.DeleteAlertRule:input_type -> alioth.v1.DeleteAlertRuleRequest
-	56, // 52: alioth.v1.AlertRuleService.GetAlertRule:input_type -> alioth.v1.GetAlertRuleRequest
-	58, // 53: alioth.v1.AlertRuleService.ListAlertRules:input_type -> alioth.v1.ListAlertRulesRequest
-	61, // 54: alioth.v1.AlertRuleService.ListLabelOptions:input_type -> alioth.v1.ListLabelOptionsRequest
-	64, // 55: alioth.v1.AlertDictionaryService.CreateAlertDictionary:input_type -> alioth.v1.CreateAlertDictionaryRequest
-	66, // 56: alioth.v1.AlertDictionaryService.UpdateAlertDictionary:input_type -> alioth.v1.UpdateAlertDictionaryRequest
-	68, // 57: alioth.v1.AlertDictionaryService.UpdateAlertDictionaryStatus:input_type -> alioth.v1.UpdateAlertDictionaryStatusRequest
-	70, // 58: alioth.v1.AlertDictionaryService.DeleteAlertDictionary:input_type -> alioth.v1.DeleteAlertDictionaryRequest
-	72, // 59: alioth.v1.AlertDictionaryService.ListAlertDictionaries:input_type -> alioth.v1.ListAlertDictionariesRequest
-	2,  // 60: alioth.v1.DatasourceService.CreateDatasource:output_type -> alioth.v1.CreateDatasourceResponse
-	4,  // 61: alioth.v1.DatasourceService.UpdateDatasource:output_type -> alioth.v1.UpdateDatasourceResponse
-	6,  // 62: alioth.v1.DatasourceService.UpdateDatasourceStatus:output_type -> alioth.v1.UpdateDatasourceStatusResponse
-	8,  // 63: alioth.v1.DatasourceService.DeleteDatasource:output_type -> alioth.v1.DeleteDatasourceResponse
-	10, // 64: alioth.v1.DatasourceService.GetDatasource:output_type -> alioth.v1.GetDatasourceResponse
-	12, // 65: alioth.v1.DatasourceService.ListDatasources:output_type -> alioth.v1.ListDatasourcesResponse
-	14, // 66: alioth.v1.DatasourceService.SelectDatasources:output_type -> alioth.v1.SelectDatasourcesResponse
-	16, // 67: alioth.v1.DatasourceService.GetDatasourceStatus:output_type -> alioth.v1.GetDatasourceStatusResponse
-	20, // 68: alioth.v1.DatasourceService.GetDatasourceMetadata:output_type -> alioth.v1.GetDatasourceMetadataResponse
-	23, // 69: alioth.v1.DatasourceService.ListDatasourceMetrics:output_type -> alioth.v1.ListDatasourceMetricsResponse
-	25, // 70: alioth.v1.DatasourceService.GetDatasourceMetric:output_type -> alioth.v1.GetDatasourceMetricResponse
-	27, // 71: alioth.v1.MetricQueryService.QueryMetric:output_type -> alioth.v1.QueryMetricResponse
-	29, // 72: alioth.v1.MetricQueryService.QueryMetricRange:output_type -> alioth.v1.QueryMetricRangeResponse
-	31, // 73: alioth.v1.MetricQueryService.ProxyQuery:output_type -> alioth.v1.ProxyQueryResponse
-	34, // 74: alioth.v1.AlertRuleService.CreateAlertRuleGroup:output_type -> alioth.v1.CreateAlertRuleGroupResponse
-	36, // 75: alioth.v1.AlertRuleService.UpdateAlertRuleGroup:output_type -> alioth.v1.UpdateAlertRuleGroupResponse
-	38, // 76: alioth.v1.AlertRuleService.UpdateAlertRuleGroupStatus:output_type -> alioth.v1.UpdateAlertRuleGroupStatusResponse
-	40, // 77: alioth.v1.AlertRuleService.DeleteAlertRuleGroup:output_type -> alioth.v1.DeleteAlertRuleGroupResponse
-	42, // 78: alioth.v1.AlertRuleService.ListAlertRuleGroups:output_type -> alioth.v1.ListAlertRuleGroupsResponse
-	49, // 79: alioth.v1.AlertRuleService.CreateAlertRule:output_type -> alioth.v1.CreateAlertRuleResponse
-	51, // 80: alioth.v1.AlertRuleService.UpdateAlertRule:output_type -> alioth.v1.UpdateAlertRuleResponse
-	53, // 81: alioth.v1.AlertRuleService.UpdateAlertRuleStatus:output_type -> alioth.v1.UpdateAlertRuleStatusResponse
-	55, // 82: alioth.v1.AlertRuleService.DeleteAlertRule:output_type -> alioth.v1.DeleteAlertRuleResponse
-	57, // 83: alioth.v1.AlertRuleService.GetAlertRule:output_type -> alioth.v1.GetAlertRuleResponse
-	59, // 84: alioth.v1.AlertRuleService.ListAlertRules:output_type -> alioth.v1.ListAlertRulesResponse
-	62, // 85: alioth.v1.AlertRuleService.ListLabelOptions:output_type -> alioth.v1.ListLabelOptionsResponse
-	65, // 86: alioth.v1.AlertDictionaryService.CreateAlertDictionary:output_type -> alioth.v1.CreateAlertDictionaryResponse
-	67, // 87: alioth.v1.AlertDictionaryService.UpdateAlertDictionary:output_type -> alioth.v1.UpdateAlertDictionaryResponse
-	69, // 88: alioth.v1.AlertDictionaryService.UpdateAlertDictionaryStatus:output_type -> alioth.v1.UpdateAlertDictionaryStatusResponse
-	71, // 89: alioth.v1.AlertDictionaryService.DeleteAlertDictionary:output_type -> alioth.v1.DeleteAlertDictionaryResponse
-	73, // 90: alioth.v1.AlertDictionaryService.ListAlertDictionaries:output_type -> alioth.v1.ListAlertDictionariesResponse
-	60, // [60:91] is the sub-list for method output_type
-	29, // [29:60] is the sub-list for method input_type
-	29, // [29:29] is the sub-list for extension type_name
-	29, // [29:29] is the sub-list for extension extendee
-	0,  // [0:29] is the sub-list for field type_name
+	47, // 21: alioth.v1.MoveAlertRuleResponse.rule:type_name -> alioth.v1.AlertRuleItem
+	47, // 22: alioth.v1.UpdateAlertRuleStatusResponse.rule:type_name -> alioth.v1.AlertRuleItem
+	47, // 23: alioth.v1.GetAlertRuleResponse.rule:type_name -> alioth.v1.AlertRuleItem
+	47, // 24: alioth.v1.ListAlertRulesResponse.items:type_name -> alioth.v1.AlertRuleItem
+	62, // 25: alioth.v1.ListLabelOptionsResponse.items:type_name -> alioth.v1.LabelOptionItem
+	65, // 26: alioth.v1.CreateAlertDictionaryResponse.dictionary:type_name -> alioth.v1.AlertDictionaryItem
+	65, // 27: alioth.v1.UpdateAlertDictionaryResponse.dictionary:type_name -> alioth.v1.AlertDictionaryItem
+	65, // 28: alioth.v1.UpdateAlertDictionaryStatusResponse.dictionary:type_name -> alioth.v1.AlertDictionaryItem
+	65, // 29: alioth.v1.ListAlertDictionariesResponse.items:type_name -> alioth.v1.AlertDictionaryItem
+	1,  // 30: alioth.v1.DatasourceService.CreateDatasource:input_type -> alioth.v1.CreateDatasourceRequest
+	3,  // 31: alioth.v1.DatasourceService.UpdateDatasource:input_type -> alioth.v1.UpdateDatasourceRequest
+	5,  // 32: alioth.v1.DatasourceService.UpdateDatasourceStatus:input_type -> alioth.v1.UpdateDatasourceStatusRequest
+	7,  // 33: alioth.v1.DatasourceService.DeleteDatasource:input_type -> alioth.v1.DeleteDatasourceRequest
+	9,  // 34: alioth.v1.DatasourceService.GetDatasource:input_type -> alioth.v1.GetDatasourceRequest
+	11, // 35: alioth.v1.DatasourceService.ListDatasources:input_type -> alioth.v1.ListDatasourcesRequest
+	13, // 36: alioth.v1.DatasourceService.SelectDatasources:input_type -> alioth.v1.SelectDatasourcesRequest
+	15, // 37: alioth.v1.DatasourceService.GetDatasourceStatus:input_type -> alioth.v1.GetDatasourceStatusRequest
+	17, // 38: alioth.v1.DatasourceService.GetDatasourceMetadata:input_type -> alioth.v1.GetDatasourceMetadataRequest
+	21, // 39: alioth.v1.DatasourceService.ListDatasourceMetrics:input_type -> alioth.v1.ListDatasourceMetricsRequest
+	24, // 40: alioth.v1.DatasourceService.GetDatasourceMetric:input_type -> alioth.v1.GetDatasourceMetricRequest
+	26, // 41: alioth.v1.MetricQueryService.QueryMetric:input_type -> alioth.v1.QueryMetricRequest
+	28, // 42: alioth.v1.MetricQueryService.QueryMetricRange:input_type -> alioth.v1.QueryMetricRangeRequest
+	30, // 43: alioth.v1.MetricQueryService.ProxyQuery:input_type -> alioth.v1.ProxyQueryRequest
+	33, // 44: alioth.v1.AlertRuleService.CreateAlertRuleGroup:input_type -> alioth.v1.CreateAlertRuleGroupRequest
+	35, // 45: alioth.v1.AlertRuleService.UpdateAlertRuleGroup:input_type -> alioth.v1.UpdateAlertRuleGroupRequest
+	37, // 46: alioth.v1.AlertRuleService.UpdateAlertRuleGroupStatus:input_type -> alioth.v1.UpdateAlertRuleGroupStatusRequest
+	39, // 47: alioth.v1.AlertRuleService.DeleteAlertRuleGroup:input_type -> alioth.v1.DeleteAlertRuleGroupRequest
+	41, // 48: alioth.v1.AlertRuleService.ListAlertRuleGroups:input_type -> alioth.v1.ListAlertRuleGroupsRequest
+	48, // 49: alioth.v1.AlertRuleService.CreateAlertRule:input_type -> alioth.v1.CreateAlertRuleRequest
+	50, // 50: alioth.v1.AlertRuleService.UpdateAlertRule:input_type -> alioth.v1.UpdateAlertRuleRequest
+	52, // 51: alioth.v1.AlertRuleService.MoveAlertRule:input_type -> alioth.v1.MoveAlertRuleRequest
+	54, // 52: alioth.v1.AlertRuleService.UpdateAlertRuleStatus:input_type -> alioth.v1.UpdateAlertRuleStatusRequest
+	56, // 53: alioth.v1.AlertRuleService.DeleteAlertRule:input_type -> alioth.v1.DeleteAlertRuleRequest
+	58, // 54: alioth.v1.AlertRuleService.GetAlertRule:input_type -> alioth.v1.GetAlertRuleRequest
+	60, // 55: alioth.v1.AlertRuleService.ListAlertRules:input_type -> alioth.v1.ListAlertRulesRequest
+	63, // 56: alioth.v1.AlertRuleService.ListLabelOptions:input_type -> alioth.v1.ListLabelOptionsRequest
+	66, // 57: alioth.v1.AlertDictionaryService.CreateAlertDictionary:input_type -> alioth.v1.CreateAlertDictionaryRequest
+	68, // 58: alioth.v1.AlertDictionaryService.UpdateAlertDictionary:input_type -> alioth.v1.UpdateAlertDictionaryRequest
+	70, // 59: alioth.v1.AlertDictionaryService.UpdateAlertDictionaryStatus:input_type -> alioth.v1.UpdateAlertDictionaryStatusRequest
+	72, // 60: alioth.v1.AlertDictionaryService.DeleteAlertDictionary:input_type -> alioth.v1.DeleteAlertDictionaryRequest
+	74, // 61: alioth.v1.AlertDictionaryService.ListAlertDictionaries:input_type -> alioth.v1.ListAlertDictionariesRequest
+	2,  // 62: alioth.v1.DatasourceService.CreateDatasource:output_type -> alioth.v1.CreateDatasourceResponse
+	4,  // 63: alioth.v1.DatasourceService.UpdateDatasource:output_type -> alioth.v1.UpdateDatasourceResponse
+	6,  // 64: alioth.v1.DatasourceService.UpdateDatasourceStatus:output_type -> alioth.v1.UpdateDatasourceStatusResponse
+	8,  // 65: alioth.v1.DatasourceService.DeleteDatasource:output_type -> alioth.v1.DeleteDatasourceResponse
+	10, // 66: alioth.v1.DatasourceService.GetDatasource:output_type -> alioth.v1.GetDatasourceResponse
+	12, // 67: alioth.v1.DatasourceService.ListDatasources:output_type -> alioth.v1.ListDatasourcesResponse
+	14, // 68: alioth.v1.DatasourceService.SelectDatasources:output_type -> alioth.v1.SelectDatasourcesResponse
+	16, // 69: alioth.v1.DatasourceService.GetDatasourceStatus:output_type -> alioth.v1.GetDatasourceStatusResponse
+	20, // 70: alioth.v1.DatasourceService.GetDatasourceMetadata:output_type -> alioth.v1.GetDatasourceMetadataResponse
+	23, // 71: alioth.v1.DatasourceService.ListDatasourceMetrics:output_type -> alioth.v1.ListDatasourceMetricsResponse
+	25, // 72: alioth.v1.DatasourceService.GetDatasourceMetric:output_type -> alioth.v1.GetDatasourceMetricResponse
+	27, // 73: alioth.v1.MetricQueryService.QueryMetric:output_type -> alioth.v1.QueryMetricResponse
+	29, // 74: alioth.v1.MetricQueryService.QueryMetricRange:output_type -> alioth.v1.QueryMetricRangeResponse
+	31, // 75: alioth.v1.MetricQueryService.ProxyQuery:output_type -> alioth.v1.ProxyQueryResponse
+	34, // 76: alioth.v1.AlertRuleService.CreateAlertRuleGroup:output_type -> alioth.v1.CreateAlertRuleGroupResponse
+	36, // 77: alioth.v1.AlertRuleService.UpdateAlertRuleGroup:output_type -> alioth.v1.UpdateAlertRuleGroupResponse
+	38, // 78: alioth.v1.AlertRuleService.UpdateAlertRuleGroupStatus:output_type -> alioth.v1.UpdateAlertRuleGroupStatusResponse
+	40, // 79: alioth.v1.AlertRuleService.DeleteAlertRuleGroup:output_type -> alioth.v1.DeleteAlertRuleGroupResponse
+	42, // 80: alioth.v1.AlertRuleService.ListAlertRuleGroups:output_type -> alioth.v1.ListAlertRuleGroupsResponse
+	49, // 81: alioth.v1.AlertRuleService.CreateAlertRule:output_type -> alioth.v1.CreateAlertRuleResponse
+	51, // 82: alioth.v1.AlertRuleService.UpdateAlertRule:output_type -> alioth.v1.UpdateAlertRuleResponse
+	53, // 83: alioth.v1.AlertRuleService.MoveAlertRule:output_type -> alioth.v1.MoveAlertRuleResponse
+	55, // 84: alioth.v1.AlertRuleService.UpdateAlertRuleStatus:output_type -> alioth.v1.UpdateAlertRuleStatusResponse
+	57, // 85: alioth.v1.AlertRuleService.DeleteAlertRule:output_type -> alioth.v1.DeleteAlertRuleResponse
+	59, // 86: alioth.v1.AlertRuleService.GetAlertRule:output_type -> alioth.v1.GetAlertRuleResponse
+	61, // 87: alioth.v1.AlertRuleService.ListAlertRules:output_type -> alioth.v1.ListAlertRulesResponse
+	64, // 88: alioth.v1.AlertRuleService.ListLabelOptions:output_type -> alioth.v1.ListLabelOptionsResponse
+	67, // 89: alioth.v1.AlertDictionaryService.CreateAlertDictionary:output_type -> alioth.v1.CreateAlertDictionaryResponse
+	69, // 90: alioth.v1.AlertDictionaryService.UpdateAlertDictionary:output_type -> alioth.v1.UpdateAlertDictionaryResponse
+	71, // 91: alioth.v1.AlertDictionaryService.UpdateAlertDictionaryStatus:output_type -> alioth.v1.UpdateAlertDictionaryStatusResponse
+	73, // 92: alioth.v1.AlertDictionaryService.DeleteAlertDictionary:output_type -> alioth.v1.DeleteAlertDictionaryResponse
+	75, // 93: alioth.v1.AlertDictionaryService.ListAlertDictionaries:output_type -> alioth.v1.ListAlertDictionariesResponse
+	62, // [62:94] is the sub-list for method output_type
+	30, // [30:62] is the sub-list for method input_type
+	30, // [30:30] is the sub-list for extension type_name
+	30, // [30:30] is the sub-list for extension extendee
+	0,  // [0:30] is the sub-list for field type_name
 }
 
 func init() { file_alioth_v1_alert_proto_init() }
@@ -5636,7 +5748,7 @@ func file_alioth_v1_alert_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_alioth_v1_alert_proto_rawDesc), len(file_alioth_v1_alert_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   74,
+			NumMessages:   76,
 			NumExtensions: 0,
 			NumServices:   4,
 		},

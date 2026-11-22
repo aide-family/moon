@@ -92,6 +92,14 @@ func (s *AlertRuleService) UpdateAlertRule(ctx context.Context, req *v1.UpdateAl
 	return &v1.UpdateAlertRuleResponse{Rule: ruleItem(*item)}, nil
 }
 
+func (s *AlertRuleService) MoveAlertRule(ctx context.Context, req *v1.MoveAlertRuleRequest) (*v1.MoveAlertRuleResponse, error) {
+	item, err := s.rulebook.MoveRule(ctx, req.GetUid(), req.GetGroupUid())
+	if err != nil {
+		return nil, err
+	}
+	return &v1.MoveAlertRuleResponse{Rule: ruleItem(*item)}, nil
+}
+
 func (s *AlertRuleService) UpdateAlertRuleStatus(ctx context.Context, req *v1.UpdateAlertRuleStatusRequest) (*v1.UpdateAlertRuleStatusResponse, error) {
 	item, err := s.rulebook.UpdateRuleStatus(ctx, req.GetUid(), req.GetStatus())
 	if err != nil {

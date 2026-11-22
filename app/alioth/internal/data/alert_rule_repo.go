@@ -256,6 +256,22 @@ func (r *alertRuleRepo) UpdateAlertRule(ctx context.Context, in bo.AlertRule) (*
 	return r.GetAlertRule(ctx, in.NamespaceUID, in.UID)
 }
 
+func (r *alertRuleRepo) MoveAlertRule(ctx context.Context, namespaceUID, uid, groupUID string) (*bo.AlertRule, error) {
+	// 只写 group_uid：移动不改变规则内容，不能顺手重建级别条件或重置调度时间。
+	n, err := r.client.AlertRule.Update().Where(
+		alertrule.NamespaceUIDEQ(namespaceUID),
+		alertrule.UIDEQ(uid),
+		alertrule.DeletedAtIsNil(),
+	).SetGroupUID(groupUID).Save(ctx)
+	if err != nil {
+		return nil, r.fail(err)
+	}
+	if n == 0 {
+		return nil, merr.NotFound("not found")
+	}
+	return r.GetAlertRule(ctx, namespaceUID, uid)
+}
+
 func (r *alertRuleRepo) UpdateAlertRuleStatus(ctx context.Context, namespaceUID, uid, status string) (*bo.AlertRule, error) {
 	value := alertrule.StatusACTIVE
 	if status == "DISABLED" {

@@ -79,6 +79,11 @@ export function updateAlertRule(body: SaveAlertRuleParams & { uid: string }): Pr
   return put<{ rule: AlertRuleItem }>(`/alert-rule/${body.uid}`, body)
 }
 
+/** PUT /v1/alert-rule/{uid}/group：只改规则组归属，不改规则内容。 */
+export function moveAlertRule(uid: string, groupUid: string): Promise<{ rule: AlertRuleItem }> {
+  return put<{ rule: AlertRuleItem }>(`/alert-rule/${uid}/group`, { uid, groupUid })
+}
+
 /** PUT /v1/alert-rule/{uid}/status */
 export function updateAlertRuleStatus(uid: string, status: string): Promise<{ rule: AlertRuleItem }> {
   return put<{ rule: AlertRuleItem }>(`/alert-rule/${uid}/status`, { uid, status })

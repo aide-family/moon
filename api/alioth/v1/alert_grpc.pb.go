@@ -726,6 +726,7 @@ const (
 	AlertRuleService_ListAlertRuleGroups_FullMethodName        = "/alioth.v1.AlertRuleService/ListAlertRuleGroups"
 	AlertRuleService_CreateAlertRule_FullMethodName            = "/alioth.v1.AlertRuleService/CreateAlertRule"
 	AlertRuleService_UpdateAlertRule_FullMethodName            = "/alioth.v1.AlertRuleService/UpdateAlertRule"
+	AlertRuleService_MoveAlertRule_FullMethodName              = "/alioth.v1.AlertRuleService/MoveAlertRule"
 	AlertRuleService_UpdateAlertRuleStatus_FullMethodName      = "/alioth.v1.AlertRuleService/UpdateAlertRuleStatus"
 	AlertRuleService_DeleteAlertRule_FullMethodName            = "/alioth.v1.AlertRuleService/DeleteAlertRule"
 	AlertRuleService_GetAlertRule_FullMethodName               = "/alioth.v1.AlertRuleService/GetAlertRule"
@@ -753,6 +754,8 @@ type AlertRuleServiceClient interface {
 	CreateAlertRule(ctx context.Context, in *CreateAlertRuleRequest, opts ...grpc.CallOption) (*CreateAlertRuleResponse, error)
 	// 更新规则、表达式和级别条件。
 	UpdateAlertRule(ctx context.Context, in *UpdateAlertRuleRequest, opts ...grpc.CallOption) (*UpdateAlertRuleResponse, error)
+	// 把规则移动到其他规则组。只改归属，不改规则内容和评测语义。
+	MoveAlertRule(ctx context.Context, in *MoveAlertRuleRequest, opts ...grpc.CallOption) (*MoveAlertRuleResponse, error)
 	// 启用或停用规则。停用后不再进入到期候选。
 	UpdateAlertRuleStatus(ctx context.Context, in *UpdateAlertRuleStatusRequest, opts ...grpc.CallOption) (*UpdateAlertRuleStatusResponse, error)
 	// 删除规则及其级别条件。
@@ -843,6 +846,16 @@ func (c *alertRuleServiceClient) UpdateAlertRule(ctx context.Context, in *Update
 	return out, nil
 }
 
+func (c *alertRuleServiceClient) MoveAlertRule(ctx context.Context, in *MoveAlertRuleRequest, opts ...grpc.CallOption) (*MoveAlertRuleResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(MoveAlertRuleResponse)
+	err := c.cc.Invoke(ctx, AlertRuleService_MoveAlertRule_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *alertRuleServiceClient) UpdateAlertRuleStatus(ctx context.Context, in *UpdateAlertRuleStatusRequest, opts ...grpc.CallOption) (*UpdateAlertRuleStatusResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(UpdateAlertRuleStatusResponse)
@@ -913,6 +926,8 @@ type AlertRuleServiceServer interface {
 	CreateAlertRule(context.Context, *CreateAlertRuleRequest) (*CreateAlertRuleResponse, error)
 	// 更新规则、表达式和级别条件。
 	UpdateAlertRule(context.Context, *UpdateAlertRuleRequest) (*UpdateAlertRuleResponse, error)
+	// 把规则移动到其他规则组。只改归属，不改规则内容和评测语义。
+	MoveAlertRule(context.Context, *MoveAlertRuleRequest) (*MoveAlertRuleResponse, error)
 	// 启用或停用规则。停用后不再进入到期候选。
 	UpdateAlertRuleStatus(context.Context, *UpdateAlertRuleStatusRequest) (*UpdateAlertRuleStatusResponse, error)
 	// 删除规则及其级别条件。
@@ -953,6 +968,9 @@ func (UnimplementedAlertRuleServiceServer) CreateAlertRule(context.Context, *Cre
 }
 func (UnimplementedAlertRuleServiceServer) UpdateAlertRule(context.Context, *UpdateAlertRuleRequest) (*UpdateAlertRuleResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method UpdateAlertRule not implemented")
+}
+func (UnimplementedAlertRuleServiceServer) MoveAlertRule(context.Context, *MoveAlertRuleRequest) (*MoveAlertRuleResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method MoveAlertRule not implemented")
 }
 func (UnimplementedAlertRuleServiceServer) UpdateAlertRuleStatus(context.Context, *UpdateAlertRuleStatusRequest) (*UpdateAlertRuleStatusResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method UpdateAlertRuleStatus not implemented")
@@ -1116,6 +1134,24 @@ func _AlertRuleService_UpdateAlertRule_Handler(srv interface{}, ctx context.Cont
 	return interceptor(ctx, in, info, handler)
 }
 
+func _AlertRuleService_MoveAlertRule_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(MoveAlertRuleRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(AlertRuleServiceServer).MoveAlertRule(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: AlertRuleService_MoveAlertRule_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(AlertRuleServiceServer).MoveAlertRule(ctx, req.(*MoveAlertRuleRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _AlertRuleService_UpdateAlertRuleStatus_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(UpdateAlertRuleStatusRequest)
 	if err := dec(in); err != nil {
@@ -1240,6 +1276,10 @@ var AlertRuleService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "UpdateAlertRule",
 			Handler:    _AlertRuleService_UpdateAlertRule_Handler,
+		},
+		{
+			MethodName: "MoveAlertRule",
+			Handler:    _AlertRuleService_MoveAlertRule_Handler,
 		},
 		{
 			MethodName: "UpdateAlertRuleStatus",

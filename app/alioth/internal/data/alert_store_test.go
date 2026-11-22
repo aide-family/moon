@@ -131,6 +131,10 @@ func TestAlertStore(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
+	otherGroup, err := rules.CreateAlertRuleGroup(ctx, bo.AlertRuleGroup{NamespaceUID: ns, Name: "moved"})
+	if err != nil {
+		t.Fatal(err)
+	}
 	_, err = rules.CreateAlertRuleGroup(ctx, bo.AlertRuleGroup{NamespaceUID: ns, Name: "core"})
 	if !merr.IsConflict(err) {
 		t.Fatalf("duplicate group: %v", err)
@@ -156,6 +160,18 @@ func TestAlertStore(t *testing.T) {
 	// 保存时整列替换：旧变量不能残留，空说明也按空字符串读回。
 	if len(updated.Variables) != 1 || updated.Variables[0] != (bo.AlertRuleVariable{Name: "load", Expr: "2 + 2"}) {
 		t.Fatalf("updated variables = %+v", updated.Variables)
+	}
+	// 移动只改 group_uid，规则内容和变量保持不变。
+	moved, err := rules.MoveAlertRule(ctx, ns, enabled.UID, otherGroup.UID)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if moved.GroupUID != otherGroup.UID || moved.Name != "cpu" || len(moved.Variables) != 1 {
+		t.Fatalf("moved rule = %+v", moved)
+	}
+	// 用错误租户移动必须失败，不能跨租户改归属。
+	if _, err := rules.MoveAlertRule(ctx, "other-ns", enabled.UID, otherGroup.UID); !merr.IsNotFound(err) {
+		t.Fatalf("cross-namespace move: %v", err)
 	}
 	disabled, err := rules.CreateAlertRule(ctx, bo.AlertRule{
 		NamespaceUID: ns, GroupUID: group.UID, Name: "mem", Driver: "METRICS_PROMETHEUS", Expr: "up",
